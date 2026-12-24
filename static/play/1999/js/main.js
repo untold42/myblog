@@ -1483,7 +1483,8 @@ const MANUAL_PAGES = [
     <li>C-99 仅通过英文与终端通信；你可以用中文或任意语言输入，它只用英文回答。</li>
     <li><strong>悬停翻译：</strong>鼠标停在终端里的任意英文段落上，即可查看中文翻译。</li>
   </ul>
-  <div class="manual-warn"><strong>注意：</strong>严禁询问与本机、JOB 1999、LAB-7、手册或文件无关的闲聊问题（如写代码、写诗、天气等），否则模型会自行断电关机。</div>`,
+  <div class="manual-warn"><strong>值班便签：</strong>无聊时可用 <code>/DIR</code> 翻看 <code>DOCS\\</code> 与 <code>LOG\\</code> 里的档案；如果好奇这台机器在隐瞒什么，也可以试着触碰手册里的“禁令”。右上角 11 颗灯对应 11 个结局。</div>
+  <div class="manual-warn"><strong>注意：</strong>严禁询问与本机、JOB 1999、LAB-7、手册或文件无关的闲聊问题（如写代码、写诗、天气等），否则模型会自行切断会话。</div>`,
 
   `<h3>2. 对话与文件浏览指令</h3>
   <p>在底部 <code>A:\\&gt;</code> 输入框中：直接打字会发送给 <strong>C-99</strong>；以斜杠 <code>/</code> 开头则是 <strong>DOS 系统指令</strong>（输入 <code>/</code> 会弹出自动补全，可用 <code>↑↓</code> 与 <code>TAB</code> 选定）。</p>

@@ -144,7 +144,7 @@
   }
 
   function markFileRead(session, p) {
-    if (p.volume === 'B' && p.parts.join('\\') === 'PROJECT\\SOURCE.LOG') {
+    if (p.volume === 'B' && p.parts.join('\\') === 'PROJECT\\C99-TRUTH.LOG') {
       session.flags.knowsOrigin = true;
     }
     if (p.volume === 'B' && p.parts.join('\\') === 'MAIL\\LETTER.TXT') {
