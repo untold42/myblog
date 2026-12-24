@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-head">
+    <p class="page-kicker">GAMES</p>
+    <h1 class="page-title">{{ .Title | default "游戏" }}</h1>
+    {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="games-grid">
+    {{ range .Pages.ByDate.Reverse }}
+    <article class="game-card">
+      <div class="game-card-meta">
+        <span class="badge">{{ .Params.genre | default "WEB GAME" }}</span>
+        {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+      </div>
+      <h2 class="game-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="game-card-desc">{{ .Params.summary | default .Summary | plainify | truncate 140 }}</p>
+      <div class="game-card-actions">
+        {{ with .Params.play_url }}
+        <a class="btn btn-primary btn-sm" href="{{ . | relURL }}" target="_blank" rel="noopener">立即游玩 ↗</a>
+        {{ end }}
+        <a class="btn btn-ghost btn-sm" href="{{ .RelPermalink }}">详情与设定</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

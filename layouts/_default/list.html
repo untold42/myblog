@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-head">
+    <p class="page-kicker">{{ .Section | upper }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <a class="post-row" href="{{ .RelPermalink }}">
+      <div class="post-row-main">
+        <h2 class="post-row-title">{{ .Title }}</h2>
+        <p class="post-row-summary">{{ .Summary | plainify | truncate 150 }}</p>
+      </div>
+      <div class="post-row-meta">
+        {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+        <span class="read-time">{{ .ReadingTime }} 分钟阅读</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

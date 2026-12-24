@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1999</title>
+    <link rel="stylesheet" href="./css/crt.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+        <!-- ================= TOP-LEFT : MAIN MONITOR ================= -->
+        <section id="main-unit" class="unit">
+          <div class="crt-bezel">
+            <div class="crt-recess">
+              <div id="screen" class="screen main-screen">
+                <div class="glass"></div>
+                <div class="scanlines"></div>
+                <div class="vignette"></div>
+
+                <div id="cga-header">
+                  <div class="cga-row cga-row-1">
+                    <span>LAB-7 WATCH OS</span>
+                    <span class="cga-center">TERMINAL 03</span>
+                    <span>v3.1</span>
+                  </div>
+                  <div class="cga-row cga-row-2">
+                    <span>(C) 1999 LAB-7 INSTRUMENT WORKS — ALL RIGHTS RESERVED</span>
+                    <span id="watch-state">WATCH ACTIVE</span>
+                  </div>
+                </div>
+
+                <div id="terminal" aria-live="polite"></div>
+
+                <div id="inputline" class="hidden">
+                  <div id="suggest" class="hidden"></div>
+                  <div id="input-box">
+                    <span id="prompt">A:\&gt;</span>
+                    <input
+                      id="cmd"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      maxlength="600"
+                      placeholder="在这里输入：和 CORE 对话，或打 / 查看命令…"
+                    />
+                  </div>
+                  <div id="input-hint">
+                    <span><b>ENTER</b> 发送消息 / 命令</span>
+                    <span><b>/</b> 开头是命令（如 <b>/HELP</b> · <b>TAB</b> 补全）</span>
+                    <span><b>↑↓</b> 历史</span>
+                  </div>
+                </div>
+
+                <div id="ending-card" class="hidden">
+                  <div id="ending-kicker">ENDING</div>
+                  <div id="ending-title">—</div>
+                  <div id="ending-lines"></div>
+                  <div id="ending-achievement" class="hidden"></div>
+                  <div id="ending-unlocks"></div>
+                  <div id="ending-hint"></div>
+                  <div id="ending-count"></div>
+                  <div id="ending-reboot">PRESS ANY KEY TO REBOOT</div>
+                </div>
+              </div>
+            </div>
+            <div class="bezel-footer">
+              <span class="monitor-badge">LAB-7</span>
+              <span class="model-tag">MODEL 1999 · 14" COLOR DISPLAY</span>
+              <span class="bezel-note">PROPERTY OF LAB-7 · DO NOT REMOVE</span>
+              <span class="bezel-screws">
+                <i class="screw"></i>
+                <i class="screw"></i>
+                <span class="led" id="powerled"></span>
+                <span class="led-label">PWR</span>
+              </span>
+            </div>
+          </div>
+          <div class="tape tape-main">WATCH · T03</div>
+        </section>
+
+        <!-- ================= TOP-RIGHT : LOGO + BUTTONS ================= -->
+        <section id="control-unit" class="unit">
+          <div class="logo-plate">
+            <div class="logo-big">1999</div>
+            <div class="logo-rule"></div>
+            <div class="logo-sub">LAB-7 · WATCH STATION</div>
+            <div class="logo-tiny">TERMINAL 03 / OPERATOR CONSOLE</div>
+            <div class="plate-screw tl"></div>
+            <div class="plate-screw tr"></div>
+            <div class="plate-screw bl"></div>
+            <div class="plate-screw br"></div>
+          </div>
+
+          <div class="button-bank">
+            <div class="hw-btn-wrap">
+              <button id="powerbtn" class="hw-btn hw-power" type="button">
+                <span class="btn-led"></span>
+                <span class="btn-text">POWER</span>
+              </button>
+              <div class="hw-label">MAIN</div>
+            </div>
+
+            <div class="hw-btn-wrap">
+              <button id="ttsToggle" class="hw-btn hw-snd" type="button">
+                <span class="btn-led amber"></span>
+                <span class="btn-text">VOICE</span>
+              </button>
+              <div class="hw-label">语音</div>
+            </div>
+
+            <div class="knob-bank">
+              <div class="knob">
+                <div class="knob-cap"></div>
+                <div class="knob-mark"></div>
+              </div>
+              <div class="hw-label">VOL</div>
+              <div class="knob small">
+                <div class="knob-cap"></div>
+                <div class="knob-mark"></div>
+              </div>
+              <div class="hw-label">GAIN</div>
+            </div>
+          </div>
+
+          <div class="ending-slots" title="ENDING RECORDS">
+            <div class="ending-slots-label">ENDING RECORDS</div>
+            <div class="ending-slots-row">
+            <span class="eslot" data-id="E00"><i></i><b>00</b></span>
+            <span class="eslot" data-id="E01"><i></i><b>01</b></span>
+            <span class="eslot" data-id="E02"><i></i><b>02</b></span>
+            <span class="eslot" data-id="E03"><i></i><b>03</b></span>
+            <span class="eslot" data-id="E04"><i></i><b>04</b></span>
+            <span class="eslot" data-id="E05"><i></i><b>05</b></span>
+            <span class="eslot" data-id="E06"><i></i><b>06</b></span>
+            <span class="eslot" data-id="E07"><i></i><b>07</b></span>
+            <span class="eslot" data-id="E08"><i></i><b>08</b></span>
+            <span class="eslot" data-id="E09"><i></i><b>09</b></span>
+            <span class="eslot" data-id="E10"><i></i><b>10</b></span>
+            </div>
+          </div>
+
+          <div class="control-vent">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="tape tape-control">T03 · 15 MIN</div>
+        </section>
+
+        <!-- ================= BOTTOM-LEFT : AMBER JOB MONITOR ================= -->
+        <section id="sub-unit" class="unit">
+          <div class="sub-bezel">
+            <div class="sub-recess">
+              <div id="subscreen" class="screen amber-screen">
+                <div class="glass"></div>
+                <div class="scanlines heavy"></div>
+                <div class="vignette"></div>
+                <div class="amber-header">
+                  <span>JOB 1999 — BATCH QUEUE</span>
+                  <span id="job-clock">RUNNING</span>
+                </div>
+                <div id="jobscreen"></div>
+              </div>
+            </div>
+            <div class="sub-footer">
+              <span>AUX DISPLAY · PROCESS MONITOR</span>
+              <span class="sub-note">C-99 / JOB 1999</span>
+              <span class="led-wrap"><i class="led amber on"></i> BUSY</span>
+            </div>
+          </div>
+          <div class="tape tape-sub">AUX — JOB 1999</div>
+        </section>
+
+        <!-- ================= BOTTOM-RIGHT : PERIPHERALS + POWER ================= -->
+        <section id="periph-unit" class="unit">
+          <div class="periph-screw tl"></div>
+          <div class="periph-screw tr"></div>
+          <div class="periph-screw bl"></div>
+          <div class="periph-screw br"></div>
+
+          <div class="bay">
+            <div class="floppy-row">
+              <div class="floppy-bezel" title="Archive drive">
+                <div class="floppy-slot"></div>
+                <div class="floppy-eject"></div>
+                <div class="floppy-led"></div>
+                <div class="floppy-dust"></div>
+              </div>
+              <div class="floppy-meta">
+                <div class="bay-label">B: ARCHIVE</div>
+                <div class="floppy-note">DO NOT FORMAT</div>
+              </div>
+            </div>
+
+            <div class="port-strip">
+              <div class="port-block">
+                <div class="db9">
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="port-label">SERIAL</div>
+              </div>
+              <div class="port-block">
+                <div class="jack"></div>
+                <div class="jack second"></div>
+                <div class="port-label">AUDIO</div>
+              </div>
+              <div class="port-block">
+                <div class="vga">
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="port-label">VIDEO</div>
+              </div>
+            </div>
+
+            <div class="power-row">
+              <div class="power-bay">
+                <div class="rockerswitch" id="rocker">
+                  <div class="rocker-half on">I</div>
+                  <div class="rocker-half off">O</div>
+                </div>
+                <div class="power-meta">
+                  <div class="bay-label">MAIN POWER</div>
+                  <div class="sticker">LAB-7 · DO NOT REMOVE</div>
+                </div>
+              </div>
+              <div class="vent-grille">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <button id="manual-booklet" type="button" title="翻阅操作手册 (Operator Manual)">
+            <span class="booklet-ring"></span>
+            <span class="booklet-tag">REV.4</span>
+            <span class="booklet-title">OPERATOR<br />MANUAL</span>
+            <span class="booklet-cn">操作手册</span>
+          </button>
+
+          <svg class="cables" viewBox="0 0 504 504" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 478 92 C 512 200, 478 350, 540 530" fill="none" stroke="#0e0d0b" stroke-width="9" />
+            <path d="M 478 92 C 512 200, 478 350, 540 530" fill="none" stroke="#3a3833" stroke-width="2" opacity="0.45" />
+            <path d="M 6 168 C 40 290, -14 420, 58 534" fill="none" stroke="#0b0b0a" stroke-width="6" />
+            <path d="M 6 168 C 40 290, -14 420, 58 534" fill="none" stroke="#35332e" stroke-width="1.5" opacity="0.4" />
+          </svg>
+        </section>
+
+        <div id="intro-dim" class="hidden"></div>
+        <div id="lights-fx"></div>
+        <div id="browser-fx" class="hidden"><div id="browser-fx-text"></div></div>
+        <div id="bubbles" class="hidden" aria-live="polite"></div>
+        <div id="intro-hint" class="hidden">点击继续 ▸</div>
+        <div id="grime-overlay"></div>
+      </div>
+    </div>
+
+    <div id="ghost-cursor"></div>
+    <div id="trans-tip" class="hidden"></div>
+
+    <div id="manual-modal" class="hidden" role="dialog" aria-modal="true" aria-label="操作手册">
+      <div class="manual-book">
+        <div class="manual-spine"></div>
+        <div class="manual-header">
+          <div class="manual-brand">NII · LAB-7 · WATCH TERMINAL 03 — OPERATOR MANUAL (REV.4)</div>
+          <button id="manual-close" type="button" title="合上手册 (ESC)">×</button>
+        </div>
+        <div id="manual-body" class="manual-body"></div>
+        <div class="manual-footer">
+          <button id="manual-prev" type="button">◀ 上一页</button>
+          <span id="manual-page-num">1 / 4</span>
+          <button id="manual-next" type="button">下一页 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./js/offline-data.js"></script>
+    <script defer src="./js/audio.js"></script>
+    <script defer src="./js/offline-engine.js"></script>
+    <script defer src="./js/main.js"></script>
+  </body>
+</html>

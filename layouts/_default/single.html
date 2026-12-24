@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ with .Resources.GetMatch "bg.*" }}
+<div class="post-bg" style="background-image: url('{{ .RelPermalink }}');"></div>
+{{ end }}
+
+<article class="article-wrap">
+  <header class="article-header">
+    <div class="article-breadcrumb">
+      <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+      {{ if not .Date.IsZero }}
+      <span>·</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ end }}
+      <span>·</span>
+      <span>{{ .ReadingTime }} 分钟阅读</span>
+    </div>
+    <h1 class="article-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="article-subtitle">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ with .Params.play_url }}
+  <div class="play-banner">
+    <div>
+      <div class="play-banner-kicker">PLAYABLE IN BROWSER · OFFLINE EDITION</div>
+      <div class="play-banner-title">打开独立终端窗口体验完整版（含音乐与语音）</div>
+    </div>
+    <a class="btn btn-primary" href="{{ . | relURL }}" target="_blank" rel="noopener">开始游玩 ↗</a>
+  </div>
+  {{ end }}
+
+  <div class="article-content">
+    {{ .Content }}
+  </div>
+
+  <footer class="article-footer">
+    <a class="btn btn-ghost btn-sm" href="{{ .CurrentSection.RelPermalink }}">← 返回{{ .CurrentSection.Title }}</a>
+  </footer>
+</article>
+{{ end }}

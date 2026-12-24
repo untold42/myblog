@@ -1,0 +1,32 @@
+baseURL = "https://untold-blog.top/"
+languageCode = "zh-cn"
+title = "Some Stories Untold"
+
+hasCJKLanguage = true
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  subtitle = "Technology, Thinking & Interactive Experiments"
+  author = "Untold"
+  dateFormat = "2006-01-02"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 20
+  [[menu.main]]
+    name = "游戏"
+    url = "/games/"
+    weight = 30
