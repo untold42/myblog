@@ -4,7 +4,7 @@ draft = false
 title = "1999"
 genre = "CRT 推理解密 / INTERACTIVE FICTION"
 summary = "1999 年跨年夜，你作为阿尔登共和国国家智能研究院的夜班后勤人员，临时替离开的工程师照看黑盒超算 C-99 跑完 JOB 1999 的最后十五分钟。"
-play_url = "/games/1999/index.html"
+play_url = "/play/1999/index.html"
 +++
 
 ## 关于本作
