@@ -258,14 +258,28 @@
       hidden: false,
       usage: 'HELP',
       summary: 'List commands in this manual.',
-      handler: () => {
+      handler: ({ unlocked }) => {
         const lines = ['OPERATOR MANUAL — COMMANDS', '  Commands start with a forward slash: /', ''];
         for (const d of COMMANDS) {
           if (d.hidden) continue;
           const usage = d.usage.startsWith('/') ? d.usage : '/' + d.usage;
           lines.push('  ' + usage.padEnd(22) + ' ' + d.summary);
         }
-        lines.push('', 'NOTE: Destructive commands require /CONFIRM.', 'NOTE: Some legacy commands were removed from this edition.');
+        const unlockedSet = new Set((unlocked || []).map((c) => String(c).toUpperCase()));
+        const extra = COMMANDS.filter((d) => d.hidden && unlockedSet.has(d.name));
+        if (extra.length > 0) {
+          lines.push('', 'UNLOCKED COMMANDS (FROM ENDING ARCHIVES)');
+          for (const d of extra) {
+            const usage = d.usage.startsWith('/') ? d.usage : '/' + d.usage;
+            lines.push('  ' + usage.padEnd(22) + ' ' + d.summary);
+          }
+        }
+        lines.push(
+          '',
+          'FILES: A:\\DOCS\\ (briefings)  A:\\LOG\\ (notes)  A:\\CORE\\ (C-99)',
+          'NOTE: Destructive commands require /CONFIRM.',
+          'NOTE: Some legacy commands were removed from this edition.',
+        );
         return ok(lines);
       },
     },
@@ -616,7 +630,7 @@
       const ending = timeoutIfExpired(activeSession);
       return { ending, remainingSec: remainingSeconds(activeSession) };
     },
-    input(raw) {
+    input(raw, unlocked = []) {
       if (!activeSession) return { error: { code: 'NO_SESSION', message: 'SESSION NOT FOUND' } };
       const text = String(raw || '').trim();
       if (!text) return { error: { code: 'EMPTY_INPUT', message: 'EMPTY INPUT' } };
@@ -651,7 +665,7 @@
             remainingSec: remainingSeconds(activeSession),
           };
         }
-        const res = def.handler({ session: activeSession, args: tokens.slice(1), raw: body });
+        const res = def.handler({ session: activeSession, args: tokens.slice(1), raw: body, unlocked });
         const ending = res.endingId ? finalizeEnding(activeSession, res.endingId, res.endingVariant) : undefined;
         return {
           kind: 'command',

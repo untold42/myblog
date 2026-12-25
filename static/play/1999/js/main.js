@@ -553,6 +553,9 @@ async function translateText(text) {
   if (/^LOCAL TIME ./i.test(key)) {
     return key.replace(/^LOCAL TIME .+/, '本地时间 .......');
   }
+  if (/^UNLOCKED COMMANDS/i.test(key)) {
+    return '已解锁的隐藏指令（来自已达成的结局档案）：\n可在终端或自动补全中直接使用。';
+  }
   return '';
 }
 
@@ -763,7 +766,7 @@ async function onSubmit() {
   click();
 
   try {
-    const data = window.OfflineEngine.input(text);
+    const data = window.OfflineEngine.input(text, readMeta().commands);
     if (data.kind === 'chat') {
       const speech = await playSpeech(data.replyText || '');
       await printAutoCoreLine(data.replyText || '');
