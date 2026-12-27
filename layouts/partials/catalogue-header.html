@@ -5,5 +5,5 @@
     <h1>{{ if $games }}游戏终端{{ else if eq .Section "posts" }}文章书架{{ else }}{{ .Title }}{{ end }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </div>
-  <a class="return-link" data-back href="{{ "/" | relURL }}?view=return"><kbd>Esc</kbd> 返回图书馆</a>
+  <a class="return-link" data-back data-home href="{{ "/" | relURL }}"><kbd>Esc</kbd> <span>返回主页</span></a>
 </header>

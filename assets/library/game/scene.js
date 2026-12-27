@@ -3,8 +3,10 @@ import { enableWalking } from './walking.js'
 import { createInterface } from './dialogue.js'
 import { createEffects } from './effects.js'
 import { music, toggleMusic, unlockMusic } from '../library.js'
+import { canExplore } from '../mode.js'
 
 const canvas = document.getElementById('library-game')
+const gameUI = document.getElementById('game-ui')
 const gramophone = new Image()
 let musicFrame=0
 const main = canvas.parentElement
@@ -18,6 +20,7 @@ let map, shade, ui, stop
 
 // Keep the original framing for the nine numbered reference views.
 function resize() {
+  if (canvas.hidden) return
   const w = main.clientWidth, h = main.clientHeight
   if (!w || !h) return
   const original = views[Number(view)-1]
@@ -68,6 +71,7 @@ function drawGramophone(x,y) {
 }
 
 function draw() {
+  if (canvas.hidden) return
   ctx.fillStyle='black'
   ctx.fillRect(0,0,canvas.width,canvas.height)
   ctx.save()
@@ -142,7 +146,7 @@ function linkReadingRoom() {
     } catch {}
   }
   main.addEventListener('click',event=>{
-    if (event.target.closest('#choices a, a.shelf, a.desk')) {
+    if (!canvas.hidden && event.target.closest('#choices a, a.shelf, a.desk')) {
       const spot={x:actor.x,y:actor.y,facing:actor.facing,entryKey:window.navigation?.currentEntry?.key}
       try { sessionStorage.setItem(key,JSON.stringify(spot)) } catch {}
     }
@@ -172,7 +176,7 @@ function interact() {
 }
 
 function input(event) {
-  if (event.ctrlKey || event.metaKey || event.altKey) return
+  if (canvas.hidden || event.ctrlKey || event.metaKey || event.altKey) return
   const code=event.code
   if (ui.active) {
     event.preventDefault()
@@ -198,18 +202,16 @@ function input(event) {
 }
 
 async function start() {
-  main.classList.add('in-game')
   const atlas = new Image()
   atlas.src = canvas.dataset.atlas
   gramophone.src = new URL('gramophone.svg',import.meta.url)
   await Promise.all([atlas.decode(),gramophone.decode()])
   map = buildMap(atlas)
   linkReadingRoom()
-  canvas.hidden = false
   const effects = createEffects(canvas.dataset.effects)
   ui = createInterface({map,effects,freeze:()=>stop(),toggleMap,toggleFullscreen,returnHome,draw})
   window.addEventListener('keydown',input)
-  stop=enableWalking(actor,map.canStand,draw,()=>ui.active || showingMap,effects.step)
+  stop=enableWalking(actor,map.canStand,draw,()=>canvas.hidden || ui.active || showingMap,effects.step)
   music.addEventListener('playing',draw)
   music.addEventListener('pause',draw)
   canvas.addEventListener('click',()=>{
@@ -219,14 +221,33 @@ async function start() {
   })
   new ResizeObserver(resize).observe(main)
   document.addEventListener('fullscreenchange',resize)
-  resize()
   if (!view) ui.controls()
 }
 
-if (view || matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  start().catch(error => {
-    main.classList.remove('in-game')
-    canvas.hidden = document.getElementById('game-ui').hidden = true
-    console.error(error)
-  })
+function showIllustration() {
+  main.classList.remove('in-game')
+  main.setAttribute('aria-label',main.dataset.site)
+  canvas.hidden = gameUI.hidden = true
+  if (ui?.active) ui.close()
+  stop?.()
 }
+
+// Keep one scene if a desktop window crosses the mobile breakpoint and back.
+let startup
+async function updateMode() {
+  if (!canExplore.matches) return showIllustration()
+  main.classList.add('in-game')
+  try {
+    startup ??= start()
+    await startup
+    if (!canExplore.matches) return
+    main.setAttribute('aria-label','夜间图书馆')
+    canvas.hidden = gameUI.hidden = false
+    resize()
+  } catch (error) {
+    showIllustration()
+    console.error(error)
+  }
+}
+updateMode()
+canExplore.addEventListener('change',updateMode)

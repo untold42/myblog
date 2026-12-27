@@ -92,6 +92,15 @@ kbd { white-space: nowrap; }
 .panel-foot a { color: #f5d17f; }
 .panel-foot a:hover { color: #fff1c8; }
 .bindings { font-size: 18px; }
+:root:not(.can-explore) :is(.bindings, .return-link kbd, .reader-links kbd, .panel-foot kbd) {
+  display: none;
+}
+:root:not(.can-explore) :is(.return-link, .reader-links a, .panel-foot a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -7px;
+}
 .meta { color: #d0a9ce; font-size: 18px; gap: .65em; }
 .meta > * + *::before {
   content: "";
@@ -313,7 +322,7 @@ kbd { white-space: nowrap; }
   .reading-room { width: min(96%, 540px); padding-top: 12px; }
   .catalogue-header { padding: 16px 0; }
   .catalogue-header h1 { font-size: 28px; }
-  .catalogue-header p,.bindings,.return-link kbd,.reader-links kbd { display:none; }
+  .catalogue-header p { display:none; }
   .catalogue-header,.reader-links { gap:8px; }
   .return-link,.reader-links { font-size:16px; }
   .symbol { width: 36px; height: 36px; }

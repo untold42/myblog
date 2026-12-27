@@ -8,7 +8,7 @@
     {{ end }}
     <div class="reader-links">
       <a data-back href="{{ .CurrentSection.RelPermalink }}"><kbd>Esc</kbd> 返回{{ $section }}</a>
-      <a href="{{ "/" | relURL }}?view=return">返回图书馆</a>
+      <a data-home href="{{ "/" | relURL }}"><span>返回主页</span></a>
     </div>
     <h1 class="article-title">{{ .Title }}</h1>
     <div class="meta">

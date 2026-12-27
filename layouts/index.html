@@ -16,7 +16,7 @@
     {{ $sources = merge $sources (dict (lower .File.ContentBaseName) .RelPermalink) }}
   {{ end }}
   <script type="application/json" id="reader-stories">{{ dict "readers" .Site.Data.visitors "sources" $sources | jsonify | safeJS }}</script>
-  <main aria-label="夜间图书馆" data-site="{{ .Site.Title }}" data-author="{{ .Site.Params.author }}">
+  <main aria-label="{{ .Site.Title }}" data-site="{{ .Site.Title }}" data-author="{{ .Site.Params.author }}">
     <audio id="soundtrack" loop preload="none" src="{{ "library/library-stroll.mp3" | relURL }}"></audio>
     <canvas id="library-game" data-atlas="{{ (resources.Get "library/game/atlas.png" | fingerprint).RelPermalink }}"
       data-effects="{{ (resources.Get "library/game/effects.wav" | fingerprint).RelPermalink }}"

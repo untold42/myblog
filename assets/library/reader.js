@@ -1,11 +1,24 @@
 import { bindRandomBook } from './random-book.js'
+import { canExplore } from './mode.js'
 
 // Outside the canvas, catalogue items are ordinary links as well as game choices.
 const entries = Array.from(document.querySelectorAll('[data-choice]'))
 const back = document.querySelector('[data-back]')
+const home = document.querySelector('[data-home]')
 const launch = document.querySelector('[data-launch]')
 const random = document.querySelector('[data-random]')
 bindRandomBook(random, entries.map(a => a.href))
+
+// The ordinary link also works on touch devices and without JavaScript.
+function updateHomeLink() {
+  document.documentElement.classList.toggle('can-explore', canExplore.matches)
+  if (!home) return
+  home.href = home.pathname + (canExplore.matches ? '?view=return' : '')
+  home.querySelector('span').textContent = canExplore.matches ? '返回图书馆' : '返回主页'
+}
+updateHomeLink()
+canExplore.addEventListener('change', updateHomeLink)
+
 let selected = 0
 
 function highlight(index) {
@@ -27,7 +40,7 @@ document.addEventListener('click', event => {
   const nav = window.navigation
   if (!link || !nav || event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-  if (link.search === '?view=return') {
+  if (link === home && canExplore.matches) {
     let spot
     try { spot = JSON.parse(sessionStorage.getItem('library.readingSpot')) } catch { return }
     const game = nav.entries().find(entry => entry.key === spot?.entryKey)

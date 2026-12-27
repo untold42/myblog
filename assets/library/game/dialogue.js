@@ -245,7 +245,6 @@ export function createInterface({map, effects, freeze, toggleMap, toggleFullscre
 
   speech.addEventListener('click',()=>{ if (!buttons.length) confirm() })
   panel.addEventListener('click',event=>{ if (event.target===panel && !buttons.length) confirm() })
-  root.hidden=false
   return {
     get active() { return !panel.hidden },
     controls,dismiss,key,pauseMenu,close,
