@@ -1,0 +1,11 @@
+<footer class="panel-foot">
+  <span class="bindings"><kbd>↑</kbd> <kbd>↓</kbd> 选择　<kbd>F</kbd> 确认</span>
+  {{ if and (eq .Section "posts") .Pages }}
+    <a data-random href="{{ (index .Pages 0).RelPermalink }}" aria-keyshortcuts="R" hidden><kbd>R</kbd> 随手翻阅</a>
+  {{ end }}
+  {{ if eq .Section "games" }}
+    <a href="{{ "/posts/" | relURL }}">前往文章书架 →</a>
+  {{ else }}
+    <a href="{{ "/games/" | relURL }}">前往游戏终端 →</a>
+  {{ end }}
+</footer>

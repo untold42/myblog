@@ -1,0 +1,9 @@
+{{ $games := eq .Section "games" }}
+<header class="catalogue-header">
+  <img class="symbol" width="64" height="64" src="{{ if $games }}{{ "library/game/terminal.svg" | relURL }}{{ else }}{{ "library/game/book.svg" | relURL }}{{ end }}" alt="">
+  <div>
+    <h1>{{ if $games }}游戏终端{{ else if eq .Section "posts" }}文章书架{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <a class="return-link" data-back href="{{ "/" | relURL }}?view=return"><kbd>Esc</kbd> 返回图书馆</a>
+</header>

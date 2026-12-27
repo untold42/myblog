@@ -1,39 +1,33 @@
 {{ define "main" }}
-{{ with .Resources.GetMatch "bg.*" }}
-<div class="post-bg" style="background-image: url('{{ .RelPermalink }}');"></div>
-{{ end }}
-
-<article class="article-wrap">
-  <header class="article-header">
-    <div class="article-breadcrumb">
-      <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
-      {{ if not .Date.IsZero }}
-      <span>·</span>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      {{ end }}
-      <span>·</span>
-      <span>{{ .ReadingTime }} 分钟阅读</span>
+{{ $games := eq .Section "games" }}
+{{ $section := cond $games "游戏终端" "文章书架" }}
+<article class="pixel-frame panel reader">
+  <header class="article-head">
+    {{ with .Resources.GetMatch "bg.*" }}
+      <div class="article-cover" style="background-image: url('{{ .RelPermalink }}');" aria-hidden="true"></div>
+    {{ end }}
+    <div class="reader-links">
+      <a data-back href="{{ .CurrentSection.RelPermalink }}"><kbd>Esc</kbd> 返回{{ $section }}</a>
+      <a href="{{ "/" | relURL }}?view=return">返回图书馆</a>
     </div>
     <h1 class="article-title">{{ .Title }}</h1>
-    {{ with .Params.summary }}<p class="article-subtitle">{{ . }}</p>{{ end }}
-  </header>
-
-  {{ with .Params.play_url }}
-  <div class="play-banner">
-    <div>
-      <div class="play-banner-kicker">PLAYABLE IN BROWSER · OFFLINE EDITION</div>
-      <div class="play-banner-title">打开独立终端窗口体验完整版（建议按 F11 全屏游玩，含音乐与语音）</div>
+    <div class="meta">
+      {{ with .Params.genre }}<span>{{ . }}</span>{{ end }}
+      {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+      <span>{{ .ReadingTime }} 分钟阅读</span>
     </div>
-    <a class="btn btn-primary" href="{{ . | relURL }}" target="_blank" rel="noopener">开始游玩 ↗</a>
-  </div>
+    {{ with .Params.summary }}<p class="summary">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Params.play_url }}
+    <aside class="play-banner">
+      <a class="pixel-button primary" href="{{ . | relURL }}" target="_blank" rel="noopener" data-launch>开始游玩 ↗</a>
+      <span>将在新窗口打开。进入游戏后按 F11 可全屏，含音乐与语音。</span>
+    </aside>
   {{ end }}
-
-  <div class="article-content">
-    {{ .Content }}
-  </div>
-
-  <footer class="article-footer">
-    <a class="btn btn-ghost btn-sm" href="{{ .CurrentSection.RelPermalink }}">← 返回{{ .CurrentSection.Title }}</a>
+  <div class="article-content">{{ .Content }}</div>
+  <footer class="panel-foot">
+    <a href="{{ .CurrentSection.RelPermalink }}">← 返回{{ $section }}</a>
+    <a href="#top">回到页首 ↑</a>
   </footer>
 </article>
 {{ end }}

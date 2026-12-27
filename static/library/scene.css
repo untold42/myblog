@@ -1,0 +1,186 @@
+/* Room artwork: 1672 × 941; portrait: 941 × 1672. */
+.scenery > *, .cat, .train, .steam i, .dust i {
+  position: absolute;
+}
+.window {
+  /* Mask the vertical frames, then trace the objects in front of the glass. */
+  left: 40.43%;
+  top: 0;
+  width: 59.57%;
+  height: 62%;
+  container-type: size;
+  overflow: hidden;
+  --panes: black 5.3%, transparent 5.3% 6.3%, black 6.3% 18.5%, transparent 18.5% 19.5%,
+    black 19.5% 37.7%, transparent 37.7% 38.8%, black 38.8% 60.1%,
+    transparent 60.1% 61.7%, black 61.7% 75.1%, transparent 75.1% 77.4%,
+    black 77.4% 91.6%, transparent 91.6% 93.6%, black 93.6%;
+  mask-image: linear-gradient(to right, var(--panes));
+  clip-path: polygon(0 0, 100% 0, 100% 99%, 96% 98%, 96% 84%, 87% 75%, 65% 74%,
+    63% 93%, 34% 86%, 34% 81%, 23% 80%, 23% 84%, 15% 84%, 15% 70%, 11% 67%,
+    6% 73%, 6% 79%, 0 79%);
+}
+.track {
+  /* The rail rises by 59 pixels across the 996-pixel window. Account for responsive scaling. */
+  position: absolute;
+  width: 100%;
+  bottom: 53.4%;
+  height: 5%;
+  transform-origin: left bottom;
+  transform: skewY(atan2(-10.1cqh, 100cqw));
+}
+.train {
+  width: 40%;
+  height: 100%;
+  background: url(train.svg) 0 0 / 100% 100% no-repeat;
+  animation: crossing 49s linear -45s infinite;
+}
+@keyframes crossing {
+  0% { transform: translateX(-101%); }
+  22%, 100% { transform: translateX(252%); }
+}
+.window::before, .track::before {
+  content: "";
+  position: absolute;
+  width: 1.6%;
+  height: 1.55cqh;
+  top: 61.8%;
+  left: 43.5%;
+  background: linear-gradient(90deg, #ff8bae 42%, transparent 42% 58%, #ff8bae 58%);
+  box-shadow: 0 0 5px #f667a3;
+  animation: lights 15s steps(6) infinite;
+}
+.track::before { left: 54%; bottom: 22cqh; top: auto; animation-delay: -7s; }
+@keyframes lights {
+  0%, 20%, 85%, 100% { opacity: .08; }
+  25%, 58% { opacity: .82; }
+  60%, 80% { opacity: .32; }
+}
+.lamp {
+  left: 42.6%;
+  top: 41%;
+  width: 10%;
+  height: 12%;
+  background: radial-gradient(ellipse, #ffc2735c, transparent 65%);
+  mix-blend-mode: screen;
+  animation: glow 6s ease-in-out infinite;
+}
+@keyframes glow { 0%, 100% { opacity: .32; } 50% { opacity: .82; } }
+.steam { left: 54.6%; bottom: 50.1%; width: 1.2%; height: 4.8%; }
+.steam i {
+  left: 25%;
+  bottom: 0;
+  width: 36%;
+  height: 50%;
+  background: #ffd7cd;
+  clip-path: polygon(20% 0, 55% 0, 55% 28%, 100% 28%, 100% 68%, 59% 68%, 59% 100%,
+    30% 100%, 30% 58%, 66% 58%, 66% 37%, 20% 37%);
+  animation: waft 3.6s steps(14) infinite;
+}
+.steam i:nth-child(2) { left: 45%; animation-delay: -1.2s; }
+.steam i:last-child { left: 0; animation-delay: -2.4s; }
+@keyframes waft {
+  0% { opacity: 0; transform: translate(0, 25%); }
+  28% { opacity: .45; transform: translate(-35%, -30%); }
+  65% { opacity: .23; transform: translate(35%, -76%); }
+  100% { opacity: 0; transform: translate(-30%, -140%); }
+}
+.dust { top: 44%; left: 43%; width: 11%; height: 8%; }
+.dust i {
+  background: #ffe1a2;
+  width: clamp(1px, .15vw, 3px);
+  aspect-ratio: 1;
+  box-shadow: 0 0 4px #ffb25d;
+  animation: drift 6s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { opacity: 0; }
+  45% { opacity: .9; }
+  67% { transform: translate(8px, -13px); }
+  100% { transform: translate(-4px, -22px); }
+}
+.screen {
+  left: 80.9%;
+  top: 55.7%;
+  width: 1.05%;
+  height: .7%;
+  transform: rotate(4deg);
+  background: #ffd1fc;
+  animation: blink 1.5s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.shelf::before {
+  content: "";
+  position: absolute;
+  width: 4.5%;
+  height: 38%;
+  top: 7%;
+  left: 47.7%;
+  transform: skewY(-17deg);
+  background: linear-gradient(#672341 7%, #b36166 7% 12%, #723057 12% 83%, #b36166 83% 89%, #561945 89%);
+  box-shadow: inset -3px 0 #350f30, 2px 1px 3px #210825;
+  transition: transform .25s, filter .25s;
+  transform-origin: bottom center;
+}
+.shelf:is(:hover, :focus-visible)::before {
+  transform: translate(28%, -5%) skewY(-17deg) rotate(9deg);
+  filter: brightness(1.55) drop-shadow(0 0 4px #ffc6648f);
+}
+.cat {
+  bottom: 36.6%;
+  left: 68.2%;
+  width: 11.5%;
+  aspect-ratio: 2;
+  transform: translateX(-50%);
+  background: url(cat.svg) 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 2px #140516b0);
+}
+.cat::before { content: ""; position: absolute; inset: -12px -3px; }
+.cat:hover, .cat:focus-visible { background-position: 33.333% 0; }
+.cat.pet { animation: roll 1.9s steps(1) both; }
+@keyframes roll {
+  0%, 80% { background-position: 33.333% 0; }
+  12%, 69% { background-position: 66.666% 0; }
+  23%, 54% { background-position: 100% 0; }
+  36% { background-position: 100% 0; transform: translate(-49%, -4%); }
+  100% { background-position: 0 0; }
+}
+.cat.pet span {
+  position: absolute;
+  top: -25%;
+  left: 18%;
+  width: 18%;
+  height: 30%;
+  background: #ff9faf;
+  clip-path: polygon(0 14%, 15% 14%, 15% 0, 40% 0, 40% 15%, 60% 15%, 60% 0, 85% 0,
+    85% 14%, 100% 14%, 100% 52%, 50% 100%, 0 52%);
+  animation: heart 1.9s steps(10) both;
+}
+@keyframes heart {
+  from { opacity: 0; }
+  20%, 62% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-150%); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .window {
+    left: 40.2%; width: 59.8%; height: 52%;
+    --panes: black 7.8%, transparent 7.8% 9.6%, black 9.6% 40.4%, transparent 40.4% 42.4%,
+      black 42.4% 84%, transparent 84% 86.2%, black 86.2%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 59% 93%, 58% 90%, 49% 90%, 49% 88%,
+      42% 88%, 42% 91%, 28% 91%, 28% 82%, 21% 78%, 12% 82%, 12% 87%, 0 87%);
+  }
+  .track { bottom: 45.2%; height: 2.9%; transform: skewY(atan2(-2.1cqh, 100cqw)); }
+  .train { width: 53%; }
+  .window::before { left: 69.5%; top: 70%; width: 3%; }
+  .track::before { left: 76%; bottom: 14cqh; width: 2.4%; }
+  .lamp { left: 44%; top: 40.5%; width: 19%; height: 8%; }
+  .steam { left: 65.7%; bottom: 54%; width: 2.1%; height: 3.7%; }
+  .dust { top: 43%; left: 49%; width: 15%; height: 5%; }
+  .screen { left: 65.3%; top: 69.6%; width: 2%; height: .45%; }
+  .cat { left: 42.2%; bottom: 26%; width: 24.5%; }
+  .shelf::before { top: 16%; height: 14.5%; width: 4%; left: 48%; transform: skewY(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .train, .dust, .steam, .window::before, .track::before { display: none; }
+}

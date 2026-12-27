@@ -1,64 +1,106 @@
-{{ define "main" }}
-<div class="container">
-  <section class="hero">
-    <p class="hero-kicker">ARCHIVE · ESSAYS &amp; INTERACTIVE FICTION</p>
-    <h1 class="hero-title">{{ .Title | default .Site.Title }}</h1>
-    <p class="hero-desc">{{ .Description | default .Site.Params.subtitle }}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ "/games/" | relURL }}">进入游戏栏目</a>
-      <a class="btn btn-ghost" href="{{ "/posts/" | relURL }}">阅读全部文章</a>
-    </div>
-  </section>
+{{ define "styles" }}
+  <meta name="theme-color" content="#1e081f">
+  <link rel="stylesheet" href="{{ "library/library.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "library/scene.css" | relURL }}">
+  {{ $scene := resources.Get "library/game/scene.js" | js.Build (dict "targetPath" "library/game/play.js" "format" "esm" "target" "es2020" "minify" true) | fingerprint }}
+  {{ $gameStyle := resources.Get "library/game/game.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $gameStyle.RelPermalink }}">
+  <script type="module" src="{{ $scene.RelPermalink }}"></script>
+{{ end }}
 
-  {{ $games := where .Site.RegularPages "Section" "games" }}
-  {{ if $games }}
-  <section class="home-section">
-    <div class="section-head">
-      <h2>游戏作品</h2>
-      <a href="{{ "/games/" | relURL }}" class="section-more">全部游戏 →</a>
-    </div>
-    <div class="games-grid">
-      {{ range first 4 $games }}
-      <article class="game-card">
-        <div class="game-card-meta">
-          <span class="badge">{{ .Params.genre | default "WEB GAME" }}</span>
-          {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-        </div>
-        <h3 class="game-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="game-card-desc">{{ .Params.summary | default .Summary | plainify | truncate 120 }}</p>
-        <div class="game-card-actions">
-          {{ with .Params.play_url }}
-          <a class="btn btn-primary btn-sm" href="{{ . | relURL }}" target="_blank" rel="noopener">立即游玩 ↗</a>
-          {{ end }}
-          <a class="btn btn-ghost btn-sm" href="{{ .RelPermalink }}">详情与设定</a>
-        </div>
-      </article>
-      {{ end }}
-    </div>
-  </section>
-  {{ end }}
-
+{{ define "body" }}
   {{ $posts := where .Site.RegularPages "Section" "posts" }}
-  {{ if $posts }}
-  <section class="home-section">
-    <div class="section-head">
-      <h2>最新文章</h2>
-      <a href="{{ "/posts/" | relURL }}" class="section-more">全部文章 →</a>
-    </div>
-    <div class="post-list">
-      {{ range first 6 $posts }}
-      <a class="post-row" href="{{ .RelPermalink }}">
-        <div class="post-row-main">
-          <h3 class="post-row-title">{{ .Title }}</h3>
-          <p class="post-row-summary">{{ .Summary | plainify | truncate 130 }}</p>
-        </div>
-        <div class="post-row-meta">
-          {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-        </div>
-      </a>
-      {{ end }}
-    </div>
-  </section>
+  {{ $games := where .Site.RegularPages "Section" "games" }}
+  {{ $sources := dict }}
+  {{ range $posts }}
+    {{ $sources = merge $sources (dict (lower .File.ContentBaseName) .RelPermalink) }}
   {{ end }}
-</div>
+  <script type="application/json" id="reader-stories">{{ dict "readers" .Site.Data.visitors "sources" $sources | jsonify | safeJS }}</script>
+  <main aria-label="夜间图书馆" data-site="{{ .Site.Title }}" data-author="{{ .Site.Params.author }}">
+    <audio id="soundtrack" loop preload="none" src="{{ "library/library-stroll.mp3" | relURL }}"></audio>
+    <canvas id="library-game" data-atlas="{{ (resources.Get "library/game/atlas.png" | fingerprint).RelPermalink }}"
+      data-effects="{{ (resources.Get "library/game/effects.wav" | fingerprint).RelPermalink }}"
+      hidden tabindex="0" aria-label="三层图书馆。方向键或 WASD 移动，按住 Shift 奔跑，F 交谈或交互，U 全屏，Esc 菜单。"></canvas>
+    <div id="game-ui" hidden>
+      <div id="guide" class="pixel-frame" hidden>
+        <span><kbd>WASD</kbd> / 方向键 移动</span>
+        <span><kbd>Shift</kbd> 奔跑</span>
+        <span><kbd>F</kbd> 交互</span>
+        <span><kbd>U</kbd> 全屏</span>
+        <span><kbd>Esc</kbd> 菜单</span>
+        <small>靠近读者按 F 聊天。书架读文章，电脑玩游戏，留声机开关音乐。</small>
+      </div>
+      <section id="conversation" role="dialog" aria-modal="true" aria-label="图书馆" tabindex="-1" hidden>
+        <div id="choices" class="pixel-frame" hidden></div>
+        <div id="speech" class="pixel-frame" hidden>
+          <div aria-hidden="true">
+            <div id="speaker" hidden></div>
+            <p id="line"></p>
+          </div>
+          <span id="spoken-line" class="sr-only" aria-live="polite"></span>
+          <canvas id="portrait" width="48" height="48" aria-hidden="true"></canvas>
+          <span class="more" aria-hidden="true"></span>
+        </div>
+      </section>
+    </div>
+    <span role="status" id="sound-status"></span>
+    <div class="room">
+      <button id="music" hidden aria-pressed="false" aria-label="播放 Library Stroll · Nightmargin" title="播放 Library Stroll · Nightmargin">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+          <path class="play" d="M4 2h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4z"/>
+          <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+        </svg>
+        <span>Library Stroll</span>
+      </button>
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="{{ "library/room-portrait.webp" | relURL }}">
+        <img src="{{ "library/room.webp" | relURL }}" alt="沿着书架望向窗边，台灯照亮了翻开的书。近处的柜台上是一台旧电脑。" fetchpriority="high">
+      </picture>
+      <div class="scenery" aria-hidden="true">
+        <div class="window">
+          <div class="track"><div class="train"></div></div>
+        </div>
+        <div class="lamp"></div>
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="dust"></div>
+        <div class="screen"></div>
+      </div>
+
+      <a class="spot shelf" href="{{ "/posts/" | relURL }}">
+        <span class="sign">文章书架</span>
+      </a>
+      {{ with $posts }}
+        {{ $urls := slice }}
+        {{ range . }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+        <a class="spot desk" href="{{ (index . 0).RelPermalink }}" data-posts="{{ $urls | jsonify }}">
+          <span class="sign">随手翻阅</span>
+        </a>
+      {{ end }}
+      <a class="spot terminal" href="{{ "/games/" | relURL }}" data-dialog="games">
+        <span class="sign">游戏终端</span>
+      </a>
+      <button type="button" class="cat" aria-label="摸摸小猫" title="摸摸小猫">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </main>
+
+  <dialog id="games" aria-labelledby="games-title">
+    <header>
+      <h2 id="games-title">游戏终端</h2>
+      <form method="dialog"><button aria-label="关闭终端" autofocus>×</button></form>
+    </header>
+    {{ range $games.ByDate.Reverse }}
+      <article data-title="{{ .Title }}">
+        <h3>{{ .Title }} {{ with .Params.genre }}<small>{{ . }}</small>{{ end }}</h3>
+        {{ with .Resources.GetMatch "preview.*" }}
+          <img loading="lazy" src="{{ .RelPermalink }}" alt="游戏界面预览">
+        {{ end }}
+        <p>{{ .Params.summary | default .Summary | plainify | truncate 160 }}</p>
+        {{ with .Params.play_url }}<a class="launch" href="{{ . | relURL }}">开始游玩</a>{{ end }}
+        <a href="{{ .RelPermalink }}">详情与设定 →</a>
+      </article>
+    {{ end }}
+    <a class="all" href="{{ "/games/" | relURL }}">全部游戏 →</a>
+  </dialog>
 {{ end }}

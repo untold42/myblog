@@ -1,0 +1,31 @@
+/* Shared by the game scene, the catalogue and the reader. */
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("../fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --pixel: "Fusion Pixel", "Microsoft YaHei", sans-serif;
+  --gold: #ffdb6b;
+  --paper: #fff0dc;
+  --lilac: #d3b9df;
+  --plum: #211129;
+  --selection: #502343;
+  --edge: #774164;
+}
+.pixel-frame {
+  border: var(--trim, 12px) solid transparent;
+  border-image: url("../library/game/frame.png") 6 stretch;
+  background: #140b1eee padding-box;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px #07000a99);
+}
+.pixel-frame img { image-rendering: auto; }
+.pixel-frame kbd {
+  display: inline-block;
+  color: var(--gold);
+  font: inherit;
+  letter-spacing: normal;
+}

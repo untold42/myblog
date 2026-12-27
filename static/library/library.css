@@ -1,0 +1,216 @@
+/* This stylesheet is only loaded by the library homepage. */
+:root {
+  color-scheme: dark;
+  --ink: #200a23;
+  --paper: #ffecd7;
+  --gold: #ffda82;
+  --violet: #e794ea;
+  --line: #784276;
+  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--paper);
+  background: var(--ink);
+  font: 16px/1.6 var(--serif);
+  height: 100vh;
+  height: 100dvh;
+}
+a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+button:hover, a:hover { color: var(--gold); }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3, form, ol { margin: 0; }
+[hidden] { display: none !important; }
+
+/* The illustrated fallback keeps a music switch. The game uses B or its menu. */
+#music {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  position: absolute;
+  z-index: 1;
+  right: max(6%, 20px);
+  top: max(10%, 20px);
+  padding: 8px 12px;
+  background: #200a23dd;
+  border: 1px solid var(--line);
+}
+#music svg { width: 1em; }
+#music[aria-pressed="true"] .play, #music[aria-pressed="false"] .pause { display: none; }
+#sound-status:empty { display: none; }
+#sound-status:not(:empty) {
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  font: 20px/1.5 var(--pixel);
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  color: var(--paper);
+  background: var(--ink);
+  border: 8px solid transparent;
+  border-image: url(game/frame.png) 6 stretch;
+  image-rendering: pixelated;
+}
+
+/* All interactive objects share the artwork's coordinates, including cropped edges. */
+main {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+.room {
+  position: absolute;
+  width: max(100%, min(142cqh, 118cqw));
+  height: max(100%, min(56.28cqw, 130cqh));
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -36%);
+  isolation: isolate;
+}
+picture, picture img, .scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.spot {
+  --edge: var(--violet);
+  --halo: #f06efa88;
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: 600;
+  font-size: clamp(16px, min(1.72vw, 3.15vh), 38px);
+  letter-spacing: .12em;
+  text-align: center;
+  outline: none;
+}
+.shelf { left: 21%; top: 54%; width: 27%; height: 23%; }
+.desk { left: 50.5%; top: 41.5%; width: 21%; height: 20%; }
+.terminal { left: 84%; top: 44.5%; width: 16%; height: 35%; }
+.sign {
+  --outline: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0,
+    calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px),
+    calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%,
+    7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px));
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .23em 1.05em .26em 1.17em;
+  line-height: 1.38;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #20011c;
+  filter: drop-shadow(0 0 5px var(--halo)) drop-shadow(0 3px 4px #1b081e90);
+  transition: scale .18s, filter .18s;
+  margin-bottom: .88em;
+}
+.sign::before, .sign::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--outline);
+  inset: 0;
+  z-index: -2;
+  background: var(--edge);
+}
+.sign::after {
+  z-index: -1;
+  inset: 2px;
+  background: linear-gradient(#391639, #200c28);
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: .54em;
+  height: .45em;
+  translate: -50% 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 78% 40%, 78% 65%, 61% 65%, 61% 100%,
+    39% 100%, 39% 65%, 22% 65%, 22% 40%, 0 40%);
+  animation: point 3s steps(4) infinite;
+  box-shadow: 0 0 4px var(--halo);
+}
+@keyframes point { 50% { transform: translateY(4px); } }
+.desk, .spot:is(:hover, :focus-visible) {
+  --edge: var(--gold);
+  --halo: #ffb53680;
+  color: var(--gold);
+}
+.spot:is(:hover, :focus-visible) .sign {
+  scale: 1.045;
+  filter: drop-shadow(0 0 9px var(--halo)) drop-shadow(0 3px 5px #2e0c24);
+}
+.spot:focus-visible .sign { outline: 2px dashed var(--gold); outline-offset: 5px; }
+.spot:active .sign { scale: .98; }
+
+/* Game terminal on the illustrated homepage. */
+dialog {
+  width: min(92vw, 610px);
+  max-height: 85vh;
+  max-height: 85dvh;
+  padding: 0 clamp(18px, 4vw, 34px) 20px;
+  color: var(--paper);
+  background: linear-gradient(145deg, #371335, #200b25);
+  border: 10px solid transparent;
+  border-image: url(game/frame.png) 6 stretch;
+  font-family: var(--pixel);
+  font-size: 18px;
+  box-shadow: 0 12px 70px #120010;
+  scrollbar-color: var(--line) var(--ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #130518a6; }
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+dialog button { font: 30px/44px monospace; width: 44px; margin-right: -10px; }
+h2 { letter-spacing: .12em; color: var(--gold); font-size: 1.38em; }
+small { color: #dab3dc; font: 14px/1.5 "Cascadia Mono", monospace; }
+article { padding: 16px 0 22px; border-bottom: 1px solid #67385f; }
+h3 { font-size: 1.5em; }
+article img { display: block; margin-top: 12px; width: 100%; max-height: 27vh; object-fit: contain; background: #120a17; }
+article p { font: 15px/1.8 system-ui, sans-serif; }
+.launch { display: inline-block; padding: 6px 12px; border: 1px solid; color: var(--gold); margin-right: 16px; }
+.launch:hover { background: var(--gold); color: var(--ink); }
+.all { display: block; width: max-content; margin: 16px 0 0 auto; color: #efb0f1; }
+
+@media (max-height: 500px) {
+  .spot { font-size: min(3.6vw, 15px); }
+}
+@media (max-width: 660px) {
+  .terminal { left: 79%; width: 22%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .room {
+    width: max(100%, min(52cqh, 110cqw));
+    height: max(100%, min(133cqw, 126cqh));
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .spot { font-size: clamp(14px, 4.2vw, 23px); }
+  .shelf { left: 22%; top: 35%; width: 42%; height: 24%; }
+  .desk { left: 58%; top: 40.5%; width: 37%; height: 14%; }
+  .terminal { left: 76%; top: 61.5%; width: 34%; height: 22%; }
+}

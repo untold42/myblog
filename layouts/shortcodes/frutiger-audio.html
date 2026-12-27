@@ -1,114 +1,14 @@
-{{/* 获取参数 */}}
-{{ $label := .Get "label" }}
-{{ $id := (.Get "id" | default (printf "faudio-%d" (now.UnixNano))) }}
-
+{{ $label := .Get "label" | default "文章配乐" }}
+{{ $id := .Get "id" | default (printf "faudio-%d" .Ordinal) }}
 {{ with .Page.Resources.GetMatch (.Get "src") }}
-<div class="faudio-container">
-  <div class="faudio-wrapper">
-    <!-- 隐藏原生 audio -->
-    <audio id="{{ $id }}" preload="metadata">
-      <source src="{{ .RelPermalink }}" type="audio/mpeg">
-    </audio>
-
-    <!-- 播放按钮 + 标签文字 -->
-    <div class="faudio-controls">
-      <button class="faudio-play" data-target="{{ $id }}">off</button>
-      <span class="faudio-label">{{ $label }}</span>
-    </div>
+  <div class="faudio-container">
+    <audio id="{{ $id }}" preload="metadata" src="{{ .RelPermalink }}" controls></audio>
+    <button class="faudio-play" type="button" aria-controls="{{ $id }}" aria-pressed="false" hidden>
+      <img src="{{ "library/game/gramophone.svg" | relURL }}" width="44" height="44" alt="">
+      <span>{{ $label }}</span>
+      <span class="audio-state">播放</span>
+    </button>
   </div>
-</div>
-
-<!-- 内嵌 CSS -->
-<style>
-/* ------------------------------
-   播放器外层容器
-   ------------------------------ */
-.faudio-container {
-  display: flex;               /* 弹性布局，居中 */
-  justify-content: center;     
-  margin: 1rem 0;              /* 上下间距更小 */
-}
-
-/* ------------------------------
-   播放器外壳：尽量矮小
-   ------------------------------ */
-.faudio-wrapper {
-  background: rgba(255,255,255,0.06);  
-  backdrop-filter: blur(6px);          
-  border-radius: 10px;                  
-  padding: 0.5rem 0.8rem;               /* 缩小内边距 */
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
-  display: flex;                        
-  flex-direction: column;               
-  align-items: center;                  
-  width: 70%;                            
-  max-width: 280px;                      /* 宽度更小 */
-}
-
-/* 隐藏原生 audio 元素 */
-.faudio-wrapper audio {
-  display: none;
-}
-
-/* 控制条容器 */
-.faudio-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ------------------------------
-   播放按钮（小播放器用）
-   ------------------------------ */
-.faudio-play {
-  background: rgba(30,30,30,0.9); /* 深色背景 */
-  color: #fff;                     /* 图标白色 */
-  border: none;
-  border-radius: 50%;
-  width: 48px;                     /* 小尺寸按钮 */
-  height: 48px;                    /* 小尺寸按钮 */
-  font-size: 1.6rem;               /* —— 特别标注：放大 ⏸ 图标 —— */
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-  margin-bottom: 0.3rem;           /* 减小间距 */
-}
-
-.faudio-play:hover {
-  background: rgba(50,50,50,1);
-}
-
-/* 标签文字 */
-.faudio-label {
-  font-family: "Athelas", serif;
-  font-size: 1.0rem;               /* 小字体，保持整体紧凑 */
-  color: #010101;
-  text-align: center;
-  letter-spacing: 0.02em;
-  user-select: none;
-}
-</style>
-
-<!-- 内嵌 JS -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector('.faudio-play[data-target="{{ $id }}"]');
-  const audio = document.getElementById("{{ $id }}");
-
-  btn.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.play();
-      btn.textContent = "on";
-    } else {
-      audio.pause();
-      btn.textContent = "off";
-    }
-  });
-});
-</script>
-
 {{ else }}
-<p style="color:red">音频资源未找到：{{ .Get "src" }}</p>
+  <p>未找到这篇文章的配乐。</p>
 {{ end }}

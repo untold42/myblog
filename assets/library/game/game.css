@@ -1,0 +1,184 @@
+/* Render the hint and the dialogue inside the fullscreen element as well. */
+main.in-game {
+  display: grid;
+  place-items: center;
+  background: black;
+}
+.in-game .room { display: none; }
+#library-game {
+  display: block;
+  image-rendering: pixelated;
+  outline: none;
+}
+#game-ui {
+  --u: min(.3125cqw, .416667cqh);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: 500 calc(8.7 * var(--u))/1.4 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: #fff6ff;
+  letter-spacing: .035em;
+  text-shadow: 1px 2px #0c0418;
+}
+.pixel-frame {
+  --trim: calc(4 * var(--u));
+  font-family: var(--pixel);
+  font-weight: 400;
+}
+#guide {
+  display: flex;
+  gap: .52em 1.45em;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: absolute;
+  width: calc(218 * var(--u));
+  min-width: min(440px, 94%);
+  max-width: 94%;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(14px, calc(5.9 * var(--u)), 32px);
+  padding: .75em 1.1em;
+  transition: opacity .24s;
+}
+#guide small {
+  flex-basis: 100%;
+  font-size: .87em;
+  color: #d6c5e0;
+  text-align: center;
+}
+#guide.fading { opacity: 0; }
+#game-ui kbd {
+  color: #ffdb70;
+  font: 400 1em/1.2 var(--pixel);
+}
+#conversation {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  outline: none;
+}
+#speech {
+  --trim: calc(6 * var(--u));
+  position: absolute;
+  width: calc(304 * var(--u));
+  height: calc(64 * var(--u));
+  left: 50%;
+  bottom: calc(4 * var(--u));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr calc(48 * var(--u));
+  padding: calc(2 * var(--u)) calc(3 * var(--u)) calc(2 * var(--u)) calc(6 * var(--u));
+  gap: calc(4 * var(--u));
+  cursor: pointer;
+  background-color: #130b1dde;
+}
+#line {
+  margin: .08em 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#speaker {
+  font-size: .82em;
+  color: var(--gold);
+  line-height: 1.25;
+  margin-bottom: .28em;
+}
+#speaker::before {
+  content: "";
+  display: inline-block;
+  width: .47em;
+  height: .47em;
+  margin: 0 .6em .13em 0;
+  background: currentColor;
+  box-shadow: var(--u) var(--u) #a9484b;
+}
+#speaker:not([hidden]) + #line { font-size: .95em; line-height: 1.34; }
+#portrait { width: 100%; height: auto; image-rendering: pixelated; }
+.more {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-4 * var(--u));
+  translate: -50% 0;
+  width: calc(6 * var(--u));
+  height: calc(4 * var(--u));
+  background: #ffe756;
+  clip-path: polygon(0 0,100% 0,100% 30%,83% 30%,83% 55%,66% 55%,66% 100%,
+    34% 100%,34% 55%,17% 55%,17% 30%,0 30%);
+  animation: more .95s steps(2) infinite;
+}
+@keyframes more { 50% { transform: translateY(calc(-1 * var(--u))); } }
+#choices {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  max-height: 91%;
+  max-width: calc(294 * var(--u));
+  min-width: calc(114 * var(--u));
+  width: max-content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b16b33 #1e1020;
+  scrollbar-width: thin;
+  padding: .48em .6em;
+  font-size: calc(7.5 * var(--u));
+}
+#conversation.talking #choices {
+  left: auto;
+  top: auto;
+  right: calc(50% - 152 * var(--u));
+  bottom: calc(70 * var(--u));
+  translate: none;
+  max-height: calc(155 * var(--u));
+  min-width: calc(100 * var(--u));
+}
+#choices h2 {
+  font: inherit;
+  color: #ffd065;
+  letter-spacing: .1em;
+  margin: 0 .5em .4em;
+  padding-bottom: .36em;
+  border-bottom: 1px solid #915c49;
+}
+#choices :is(button,a) {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-align: left;
+  color: inherit;
+  text-shadow: inherit;
+  letter-spacing: inherit;
+  padding: .27em .75em .27em 1.48em;
+  width: 100%;
+  outline: none;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+#choices kbd { margin-left: auto; padding-left: 1.5em; font-size: .82em; }
+#choices .current {
+  color: #ffe178;
+  background: #61304775;
+}
+#choices .current::before {
+  content: "";
+  position: absolute;
+  left: .35em;
+  width: .66em;
+  height: .82em;
+  background: #ffdb51;
+  clip-path: polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,
+    66% 60%,66% 80%,33% 80%,33% 100%,0 100%);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .more { animation: none; }
+  #guide { transition: none; }
+}

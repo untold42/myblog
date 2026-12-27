@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 24" fill="#170f22" shape-rendering="crispEdges">
+  <!-- Four 48 × 24 poses: asleep, curious, tucked, belly up. -->
+  <defs>
+    <g id="body">
+      <path fill="#ad5474" d="M12 18h2v-4h3v-3h4V9h4V8h9v1h4v2h3v3h2v3h1v6H12z"/>
+      <path d="M12 19h2v-4h3v-3h4v-2h4V9h9v1h4v1h3v3h2v3h1v6H12z"/>
+      <path fill="#2b1934" d="M17 15h2v-2h3v-2h5v-1h6v1h4v2H26v1h-4v2h-5z"/>
+      <path fill="#100a19" d="M18 21h10v-2h4v-1h6v1h4v2h2v2H18z"/>
+      <path fill="#57304c" d="M23 22h2v-2h2v-1h5v1h-4v1h-2v2h-3z"/>
+      <path fill="#0f0816" d="M6 23h36v1H6z"/>
+    </g>
+    <g id="head">
+      <path fill="#ee916c" d="M1 0h2v1h2v2h7V2h2V0h2v6h1v5h-2v2H3v-2H1V5H0V1h1z"/>
+      <path d="M1 1h2v1h2v2h7V3h2V1h2v5h1v5h-2v2H3v-2H1z"/>
+      <path fill="#914760" d="M2 3h1v1h1v1H2zm12 1h1V3h1v2h-2z"/>
+      <path fill="#f3998d" d="M8 10h1v1H8z"/>
+      <path fill="#733853" d="M0 9h2v1H0zm15 0h3v1h-3z"/>
+    </g>
+    <g id="closed">
+      <use href="#head"/>
+      <path fill="#e29090" d="M4 9h3v1H4zm6 0h3v1h-3z"/>
+    </g>
+    <g id="paw">
+      <path fill="#ac5971" d="M0 0h4v6H0z"/>
+      <path d="M0 1h4v6H0z"/>
+      <path fill="#ec8590" d="M1 2h2v2H1z"/>
+    </g>
+  </defs>
+  <use href="#body"/>
+  <use href="#closed" transform="translate(3 11)"/>
+  <path fill="#281529" d="M18 23h5v1h-5z"/>
+  <g transform="translate(48)">
+    <use href="#body"/>
+    <path d="M6 23v-9h12v9z"/>
+    <use href="#head" transform="translate(3 4)"/>
+    <path fill="#ffdc85" d="M7 12h3v2H7zm6 0h3v2h-3z"/>
+    <path fill="#6b374c" d="M6 22h4v1H6zm8 0h4v1h-4z"/>
+    <path d="M40 19h4V9h-3V6h4v2h2v13h-3v2h-4z"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#body"/>
+    <use href="#closed" transform="translate(1 13) rotate(-26)"/>
+    <use href="#paw" x="20" y="11"/>
+    <use href="#paw" x="28" y="9"/>
+  </g>
+  <g transform="translate(144)">
+    <path d="M8 17h7v-4h21v2h4v3h3v-5h3v7h-4v2h-5v2H11v-2H8z"/>
+    <use href="#closed" transform="translate(17 9) rotate(90)"/>
+    <use href="#paw" x="16" y="7"/>
+    <use href="#paw" x="21" y="9"/>
+    <use href="#paw" x="31" y="6"/>
+    <use href="#paw" x="36" y="8"/>
+    <path fill="#493049" d="M20 16h3v-1h7v1h3v4H20z"/>
+  </g>
+</svg>
